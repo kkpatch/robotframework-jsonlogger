@@ -230,7 +230,7 @@ class Viewer(unittest.TestCase):
         source = Path(self.temp.name) / "hostile.robot"
         source.write_text(f"*** Settings ***\nLibrary    {(HERE / 'odd.py').as_posix()}\n*** Test Cases ***\n" + "".join(
             f"T{n}\n    ${{d}} =    Get Hostile Keys\n    Should Be Equal As Integers    {path}    {n}\n" for n, path in enumerate(paths["Robot"])),
-            encoding="utf-8", newline="")
+            encoding="utf-8")
         suite = TestSuite.from_file_system(source)
         self.assertEqual([(t.name, len(t.body)) for t in suite.tests], [(f"T{n}", 2) for n in range(len(keys))])
         with open(os.devnull, "w", encoding="utf-8") as quiet:
@@ -277,7 +277,8 @@ class Viewer(unittest.TestCase):
         height = code.evaluate("e => e.scrollHeight")
         self.assertAlmostEqual(height, box.locator(".jl-row").count() * 18, delta=20)
         box.get_by_role("button", name="Fold All", exact=True).click()
-        self.assertLess(code.evaluate("e => e.scrollHeight"), 200)
+        # The browser may need a few frames to update the height
+        self.page.wait_for_function("document.querySelector('.jl-code').scrollHeight < 200", timeout=5000)
 
     def test_real_clipboard(self):
         # Uses the clipboard of the computer, so what was on it is put back
