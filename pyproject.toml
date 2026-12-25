@@ -19,6 +19,10 @@ classifiers = [
     "Topic :: Software Development :: Testing",
 ]
 
+[project.urls]
+Repository = "https://github.com/kkpatch/robotframework-jsonlogger"
+Issues = "https://github.com/kkpatch/robotframework-jsonlogger/issues"
+
 [tool.hatch.version]
 path = "src/JsonLogger/__init__.py"
 

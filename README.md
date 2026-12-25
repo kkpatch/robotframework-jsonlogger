@@ -2,7 +2,7 @@
 
 Shows JSON as a searchable viewer inside Robot Framework's `log.html`.
 
-![log.html with a JSON viewer: search, line numbers, colors and the path of the selected line](docs/log.png)
+![log.html with a JSON viewer: search, line numbers, colors and the path of the selected line](https://raw.githubusercontent.com/kkpatch/robotframework-jsonlogger/main/docs/log.png)
 
 ```robotframework
 *** Settings ***
@@ -12,6 +12,10 @@ Library    JsonLogger
 Example
     ${json} =    Evaluate    {"data": {"orders": [{"status": "PAID"}]}}
     Log Json    ${json}
+```
+
+```
+pip install robotframework-jsonlogger
 ```
 
 Run `robot` as usual and open `log.html`. No extra options are needed. Works with Python 3.9+ and Robot Framework 7.0+.
