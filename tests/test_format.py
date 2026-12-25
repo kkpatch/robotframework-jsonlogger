@@ -2,6 +2,7 @@
 import datetime
 import decimal
 import json
+import types
 import unittest
 import xml.etree.ElementTree as ET
 
@@ -17,7 +18,7 @@ class Format(unittest.TestCase):
         self.assertIn("สมชาย", to_json(data))
 
     def test_values_json_does_not_support(self):
-        data = {"d": datetime.date(2026, 1, 2), "n": decimal.Decimal("1.10"), "s": {1}, "m": {"x": 1}.items().mapping,
+        data = {"d": datetime.date(2026, 1, 2), "n": decimal.Decimal("1.10"), "s": {1}, "m": types.MappingProxyType({"x": 1}),
                 "g": (i for i in range(2)), "b": b"x"}
         self.assertEqual(json.loads(to_json(data)), {"d": "2026-01-02", "n": "1.10", "s": [1], "m": {"x": 1}, "g": [0, 1], "b": "b'x'"})
 

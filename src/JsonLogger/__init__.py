@@ -19,7 +19,7 @@ from robot.variables import search_variable
 
 from .masking import Mask
 
-__version__ = "0.5.2"
+__version__ = "0.5.3"
 
 HERE = Path(__file__).parent
 STYLE = (HERE / "viewer.css").read_text(encoding="utf-8")
@@ -132,7 +132,8 @@ def _convert(value):
 
 
 def render(text, root, title="JSON", masked=None):
+    count = "" if masked is None else f' data-masked="{masked}"'
     # Without JavaScript the <pre> stays visible as normal text
-    return (f'<style>{STYLE}</style><div class="jsonlog" data-root="{escape(root)}" data-title="{escape(title)}"{'' if masked is None else f' data-masked="{masked}"'}>'
+    return (f'<style>{STYLE}</style><div class="jsonlog" data-root="{escape(root)}" data-title="{escape(title)}"{count}>'
             f"<pre>{escape(text)}</pre></div>"
             f"<script>{SCRIPT}</script>")

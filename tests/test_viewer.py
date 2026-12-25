@@ -51,6 +51,10 @@ class Viewer(unittest.TestCase):
         self.addCleanup(lambda: self.assertEqual(self.errors, []))
         return box
 
+    def search_now(self, search, word):
+        # Types and presses Enter in one step. With a pause between them, Enter would go to the second result.
+        search.evaluate("(e, word) => { e.value = word; e.oninput(); e.onkeydown(new KeyboardEvent('keydown', {key: 'Enter'})); }", word)
+
     def capture_copy(self):
         self.page.evaluate("navigator.clipboard.writeText = t => { window.copied = t; return Promise.resolve(); }")
 
@@ -106,8 +110,7 @@ class Viewer(unittest.TestCase):
         search, scope, count = box.locator("input"), box.get_by_label("Search in"), box.locator(".jl-count")
         for word, keys, values in [("name", 70, 0), ("customer", 20, 10), ("[", 0, 0), ('"status"', 11, 0), ("PAID", 0, 4)]:
             scope.select_option("All")
-            search.fill(word)
-            search.press("Enter")
+            self.search_now(search, word)
             for name, expected in (("Keys", keys), ("Values", values)):
                 with self.subTest(word=word, scope=name):
                     scope.select_option(name)
@@ -116,16 +119,14 @@ class Viewer(unittest.TestCase):
     def test_search_with_regex(self):
         box = self.open("Viewer")
         search, count, regex = box.locator("input"), box.locator(".jl-count"), box.locator(".jl-regex")
-        search.fill("null|qq")
-        search.press("Enter")
+        self.search_now(search, "null|qq")
         self.assertEqual(count.inner_text(), "No Result")
         regex.click()
         self.assertEqual(count.inner_text(), "1/60")
         box.get_by_label("Search in").select_option("Values")
         for word, expected in [(r'^"ORD-.*0[1-3]"$', "1/3"), ("(", "Invalid regex"), ("z*", "No Result"), ("^200$", "1/1")]:
             with self.subTest(word):
-                search.fill(word)
-                search.press("Enter")
+                self.search_now(search, word)
                 self.assertEqual(count.inner_text(), expected)
                 self.assertEqual(box.locator("mark").count() > 0, "/" in expected)
         regex.click()
