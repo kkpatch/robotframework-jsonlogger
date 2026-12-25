@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "robotframework-jsonlogger"
+dynamic = ["version"]
+description = "Shows JSON as a searchable viewer with copyable paths inside Robot Framework's log.html"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+dependencies = ["robotframework>=7.0,<8"]
+keywords = ["robotframework", "testing", "json", "logging"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Framework :: Robot Framework :: Library",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Testing",
+]
+
+[tool.hatch.version]
+path = "src/JsonLogger/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/JsonLogger"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "examples/*.robot", "examples/*.py", "README.md", "LICENSE"]

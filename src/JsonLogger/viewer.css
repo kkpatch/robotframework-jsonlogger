@@ -1,0 +1,53 @@
+.jsonlog{--jl-bg:#fff;--jl-bar:#f5f5f5;--jl-edge:#ccc;--jl-text:#222;--jl-muted:#6a6a6a;--jl-row:#e8eef5;--jl-guide:#ddd;--jl-key:#0451a5;--jl-str:#a31515;--jl-num:#096b48;--jl-lit:#0000ff;--jl-hit:#ffe58a;--jl-cur:#ffb35c;
+color-scheme:light;box-sizing:border-box;margin:4px 0;border:1px solid var(--jl-edge);border-radius:6px;overflow:hidden;background:var(--jl-bg);color:var(--jl-text);font:12px/18px Menlo,Consolas,"DejaVu Sans Mono",monospace;text-align:left}
+/* The log sets data-theme on body, so the colors follow its own light/dark button. Older logs have no button and follow the system. */
+[data-theme="dark"] .jsonlog{--jl-bg:#1e1e1e;--jl-bar:#292929;--jl-edge:#454545;--jl-text:#d4d4d4;--jl-muted:#969696;--jl-row:#333;--jl-guide:#404040;--jl-key:#9cdcfe;--jl-str:#ce9178;--jl-num:#b5cea8;--jl-lit:#569cd6;--jl-hit:#6b5316;--jl-cur:#b8620a;color-scheme:dark}
+@media (prefers-color-scheme:dark){body:not([data-theme]) .jsonlog{--jl-bg:#1e1e1e;--jl-bar:#292929;--jl-edge:#454545;--jl-text:#d4d4d4;--jl-muted:#969696;--jl-row:#333;--jl-guide:#404040;--jl-key:#9cdcfe;--jl-str:#ce9178;--jl-num:#b5cea8;--jl-lit:#569cd6;--jl-hit:#6b5316;--jl-cur:#b8620a;color-scheme:dark}}
+.jsonlog *{box-sizing:border-box}
+.jsonlog>pre{margin:0;padding:8px;max-height:520px;overflow:auto;font:inherit;white-space:pre}
+.jsonlog .jl-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:6px 8px;background:var(--jl-bar);border-bottom:1px solid var(--jl-edge)}
+.jsonlog .jl-end{margin-left:auto}
+.jsonlog .jl-group{display:inline-flex;align-items:center;border:1px solid var(--jl-edge);border-radius:12px;overflow:hidden;background:var(--jl-bg)}
+.jsonlog .jl-group:focus-within{border-color:var(--jl-lit)}
+.jsonlog button,.jsonlog input,.jsonlog select{font:inherit;color:inherit;background:none;border:0;margin:0;height:22px}
+.jsonlog button{padding:0 9px;cursor:pointer;white-space:nowrap}
+.jsonlog button:hover,.jsonlog .jl-pick:hover{background:var(--jl-row)}
+.jsonlog button:focus-visible,.jsonlog .jl-pick:focus-within{outline:2px solid var(--jl-lit);outline-offset:-2px}
+.jsonlog .jl-group>*+button,.jsonlog .jl-pick{border-left:1px solid var(--jl-edge)}
+.jsonlog .jl-search input{width:170px;padding:0 9px;outline:0}
+.jsonlog .jl-search select{padding:0 4px;border-left:1px solid var(--jl-edge);cursor:pointer;outline-offset:-2px}
+.jsonlog .jl-search option{color:var(--jl-text);background:var(--jl-bg)}
+.jsonlog .jl-title{overflow-wrap:anywhere}
+.jsonlog .jl-count{min-width:calc(13ch + 16px);padding:0 8px;text-align:right;color:var(--jl-muted);white-space:nowrap}
+.jsonlog .jl-off{color:var(--jl-muted)}
+.jsonlog .jl-regex[aria-pressed=true]{background:var(--jl-lit);color:var(--jl-bg)}
+.jsonlog .jl-foldall{min-width:calc(10ch + 18px)}
+.jsonlog .jl-crumbs{flex:1 1 300px;min-width:0;overflow-wrap:anywhere}
+.jsonlog .jl-crumbs button{padding:0 3px;height:auto;border-radius:3px;white-space:normal;text-align:left}
+.jsonlog .jl-crumbs button:last-child{font-weight:bold}
+.jsonlog .jl-crumbs i{font-style:normal;color:var(--jl-muted)}
+.jsonlog .jl-path{min-width:0;overflow-wrap:anywhere;user-select:all}
+.jsonlog .jl-pick{position:relative;width:24px;height:22px;text-align:center}
+.jsonlog .jl-pick select{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
+.jsonlog .jl-pick option{color:var(--jl-text);background:var(--jl-bg)}
+.jsonlog .jl-code{position:relative;max-height:520px;overflow:auto;resize:vertical;outline-offset:-2px}
+.jsonlog .jl-lines{min-width:100%;width:calc(var(--jl-gutter) + var(--jl-longest))}
+.jsonlog .jl-block{content-visibility:auto}
+.jsonlog .jl-wrap .jl-block{content-visibility:visible}
+.jsonlog .jl-row{display:flex;height:18px;cursor:pointer}
+.jsonlog .jl-row:hover,.jsonlog .jl-row:hover::before,.jsonlog .jl-on,.jsonlog .jl-on::before{background:var(--jl-row)}
+.jsonlog .jl-row::before{content:attr(data-n);position:sticky;left:0;flex:none;width:var(--jl-gutter);padding-right:22px;margin-right:8px;border-right:1px solid var(--jl-edge);background:var(--jl-bg);color:var(--jl-muted);text-align:right;user-select:none}
+.jsonlog .jl-row>span{white-space:pre;padding-right:16px}
+.jsonlog .jl-hide{display:none}
+.jsonlog .jl-arrow{position:sticky;left:calc(var(--jl-gutter) - 20px);flex:none;width:18px;height:18px;margin:0 10px 0 -28px;text-align:center;font-style:normal;color:var(--jl-muted)}
+.jsonlog .jl-arrow:hover{color:var(--jl-text)}
+.jsonlog .jl-arrow::before{content:"\25be"}
+.jsonlog .jl-folded .jl-arrow::before{content:"\25b8"}
+.jsonlog .jl-folded>span::after{content:attr(data-more);color:var(--jl-muted)}
+.jsonlog .jl-wrap .jl-lines{width:100%}
+.jsonlog .jl-wrap .jl-row{height:auto;min-height:18px}
+.jsonlog .jl-wrap .jl-row>span{white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
+.jsonlog .jl-guides .jl-in{background:repeating-linear-gradient(to right,var(--jl-guide) 0 1px,transparent 1px 2ch)}
+.jsonlog .jl-key{color:var(--jl-key)}.jsonlog .jl-str{color:var(--jl-str)}.jsonlog .jl-num{color:var(--jl-num)}.jsonlog .jl-lit{color:var(--jl-lit)}
+.jsonlog mark{background:var(--jl-hit);color:inherit}
+.jsonlog mark.jl-now{background:var(--jl-cur)}
