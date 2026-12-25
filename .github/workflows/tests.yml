@@ -20,15 +20,21 @@ jobs:
           - {os: macos-latest, python: "3.10", robot: "robotframework"}
           - {os: macos-latest, python: "3.13", robot: "robotframework"}
           - {os: windows-latest, python: "3.13", robot: "robotframework"}
-          - {os: ubuntu-latest, python: "3.9", robot: "robotframework==7.0"}
+          - {os: ubuntu-24.04, python: "3.9", robot: "robotframework==7.0"}
           - {os: ubuntu-latest, python: "3.14", robot: "robotframework"}
     env:
       BROWSER_CHANNEL: chrome   # already installed on GitHub's computers
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python }}
       - run: python -m pip install "${{ matrix.robot }}" playwright .
       - run: python -m robot -d results examples/example.robot
-      - run: python -m unittest discover tests -v
+      - name: Run the tests
+        shell: bash
+        run: |
+          python -m unittest discover tests -v 2>&1 | tee tests.log && exit 0
+          # Shows the reason on the page of the run, where no login is needed to read it
+          grep -a -E "^(FAIL|ERROR):|Error: " tests.log | cut -c1-300 | head -9 | sed "s/^/::error::/"
+          exit 1
