@@ -29,6 +29,14 @@ JSON String Variable
     ${body_text} =    Set Variable    {"code": 401}
     Log Json    ${body_text}
 
+Hostile Keys
+    ${d} =    Get Hostile Keys
+    Log Json    ${d}
+
+Hostile HTML
+    ${d} =    Get Hostile Html
+    Log Json    ${d}    title=<img src=x onerror=window.pwned=1>    name=x"><img src=x onerror=window.pwned=1>
+
 Long Lines
     ${long} =    Get Long Lines
     Log Json    ${long}

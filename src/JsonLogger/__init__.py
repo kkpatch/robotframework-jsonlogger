@@ -19,7 +19,7 @@ from robot.variables import search_variable
 
 from .masking import Mask
 
-__version__ = "0.5.1"
+__version__ = "0.5.2"
 
 HERE = Path(__file__).parent
 STYLE = (HERE / "viewer.css").read_text(encoding="utf-8")

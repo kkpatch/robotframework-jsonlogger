@@ -1,4 +1,5 @@
 """Opens a real log.html in a browser and uses the viewer"""
+import ast
 import json
 import os
 import subprocess
@@ -17,6 +18,8 @@ except ImportError:
 
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE.parent / "examples"))
+sys.path.insert(0, str(HERE))
+import odd  # noqa: E402
 from orders import get_orders  # noqa: E402
 
 
@@ -212,6 +215,37 @@ class Viewer(unittest.TestCase):
                           f"    ${{odd}} =    Get Odd Keys\n    Should Be Equal As Integers    {path}    7\n", encoding="utf-8")
         test = TestSuite.from_file_system(source).run(output=None, stdout=None).suite.tests[0]
         self.assertEqual(test.status, "PASS", f"{path}: {test.message}")
+
+    def test_hostile_keys_cannot_change_the_test(self):
+        # Pasting a copied path must never add lines or run anything, whatever the JSON contains
+        keys = list(odd.get_hostile_keys())
+        self.open("Hostile Keys")
+        paths = {}
+        for name in ("Robot", "Python"):
+            self.page.locator(".jsonlog select[aria-label='Path format']").select_option(name)
+            paths[name] = self.page.evaluate("[...document.querySelectorAll('.jl-row')].slice(1, -1)"
+                                             ".map(r => { r.click(); return document.querySelector('.jl-path').textContent })")
+            self.assertEqual(len(paths[name]), len(keys))
+        source = Path(self.temp.name) / "hostile.robot"
+        source.write_text(f"*** Settings ***\nLibrary    {(HERE / 'odd.py').as_posix()}\n*** Test Cases ***\n" + "".join(
+            f"T{n}\n    ${{d}} =    Get Hostile Keys\n    Should Be Equal As Integers    {path}    {n}\n" for n, path in enumerate(paths["Robot"])),
+            encoding="utf-8", newline="")
+        suite = TestSuite.from_file_system(source)
+        self.assertEqual([(t.name, len(t.body)) for t in suite.tests], [(f"T{n}", 2) for n in range(len(keys))])
+        with open(os.devnull, "w", encoding="utf-8") as quiet:
+            tests = suite.run(output=None, stdout=quiet, stderr=quiet).suite.tests
+        self.assertEqual([(ascii(keys[n]), t.message) for n, t in enumerate(tests) if not t.passed], [])
+        for key, path in zip(keys, paths["Python"]):
+            self.assertEqual(ast.literal_eval(path[2:-1]), key)
+
+    def test_hostile_html_is_only_text(self):
+        box = self.open("Hostile HTML")
+        for row in box.locator(".jl-row").all():
+            row.click()
+        box.locator("input").fill("img")
+        box.get_by_text("1/", exact=False).first.wait_for()
+        self.assertIsNone(self.page.evaluate("window.pwned || ({}).polluted || null"))
+        self.assertEqual(box.locator("img, svg, script").count(), 0)
 
     def test_string_values(self):
         box = self.open("String Values")

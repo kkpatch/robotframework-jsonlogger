@@ -48,14 +48,20 @@
     });
   }
 
+  // Line breaks and invisible characters. JSON can come from anywhere, and a path with a line break in it
+  // would add lines to the test it is pasted in. Robot Framework splits lines at U+2028, U+0085 and others too.
+  var UNSAFE = /[\x00-\x1f\x7f-\xa0\xad\u061c\u1680\u180e\u2000-\u200f\u2028-\u202f\u205f-\u206f\u3000\ufeff]/g;
+
+  function code(char) { return "\\u" + ("000" + char.charCodeAt(0).toString(16)).slice(-4); }
+
   function robotStep(step) {
     // Brackets, variables and spaces have a meaning in Robot Framework data
     return "[" + (step === "" ? "${EMPTY}" : String(step).replace(/[\\[\]]/g, "\\$&").replace(/[$@&%](?=\{)/g, "\\$&")
-      .replace(/\n/g, "\\n").replace(/\r/g, "\\r").replace(/\t/g, "\\t")
+      .replace(/\n/g, "\\n").replace(/\r/g, "\\r").replace(/\t/g, "\\t").replace(UNSAFE, code)
       .replace(/^ | $/g, "${SPACE}").replace(/ (?= )/g, " \\")) + "]";
   }
 
-  function codeStep(step) { return "[" + JSON.stringify(step) + "]"; }
+  function codeStep(step) { return "[" + JSON.stringify(step).replace(UNSAFE, code) + "]"; }
 
   var FORMATS = {
     Robot: function (root, steps) { return root + steps.map(robotStep).join(""); },
